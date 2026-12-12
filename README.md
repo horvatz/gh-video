@@ -1,33 +1,46 @@
 # Geza Horvat Video
 
-Spletna stran s popotniškimi filmi in ostalimi vsebinami ustvarjena z ogrodjem Vue.js in Javascript.
+[gezahorvatvideo.si](https://gezahorvatvideo.si/) is a Slovenian collection of travel films and oil paintings. Next.js App Router and TypeScript generate a static site for GitHub Pages. The repository includes the catalog, film posters, destination photography, and original artwork. Builds use local content and need no YouTube credentials.
 
-Link: https://gezahorvatvideo.si/
+## Local development
 
-## Project setup
+Use Node.js 24 and npm. From the repository root run
 
-```
-npm install
-```
-
-### Compiles and hot-reloads for development
-
-```
-npm run serve
+```sh
+npm ci
+npm run dev
 ```
 
-### Compiles and minifies for production
+Open [localhost:3000](http://localhost:3000/). The first run converts the original paintings to WebP with Sharp. Later runs reuse unchanged files from the ignored `public/art/` directory.
 
-```
-npm run build
-```
+## Checks and production preview
 
-### Lints and fixes files
-
-```
+```sh
 npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run verify
+python3 -m http.server 3001 --bind 127.0.0.1 --directory out
 ```
 
-### Customize configuration
+Open [localhost:3001](http://localhost:3001/). The export in `out/` includes directory indexes, `404.html`, `CNAME`, and `.nojekyll`. The verification script checks the exported routes, metadata, structured video data, sitemap, local links and images. Test interactive changes at phone and desktop widths. Search for `crna gora`, open a film, navigate to the gallery, and try the arrow and Escape keys.
 
-See [Configuration Reference](https://cli.vuejs.org/config/).
+## Content
+
+- `src/data/catalog.json` holds the public YouTube playlist snapshot. Each playlist becomes a destination. Each public film has a page keyed by its YouTube ID. The site contacts YouTube for the player only after a visitor chooses to play a film.
+- `src/data/titles.json` stores optional editorial display titles by video ID. Search also matches original titles. The featured films and destination order live in `src/lib/catalog.ts`.
+- `public/places/` contains a card photo and a larger banner per slug. The About page lists photographers and original [Unsplash](https://unsplash.com/) links from `src/data/credits.json`.
+- `src/data/paintings.ts` maps the original numbered JPEGs under `src/assets/umetniske/` to subjects and alt text. The gallery preserves the previous site's selection of images 1 through 69. The descriptions identify visible subjects. They are not artist-supplied titles.
+
+### Refresh the YouTube archive
+
+Set `YOUTUBE_API_KEY` in the shell using a private YouTube Data API v3 key and run `npm run sync`. The script reads all pages of channel playlists and videos, skips non-public videos, writes the catalog, then downloads missing posters. Keep the key out of Git and browser code. To regenerate a specific poster, move its old WebP out of `public/posters/` and run `node scripts/posters.mjs`.
+
+Review the changes, especially renamed playlists and films that have been removed or made private. Remove obsolete posters. For a new destination add `public/places/<slug>.webp`, `public/places/<slug>-wide.webp` and the matching credit before building. Run the checks and include the catalog and media updates together. The public site reflects a new snapshot after rebuilding and publishing.
+
+## Routing and deployment
+
+The home page, `/gallery/`, `/about/` and `/legal/` accompany `/drzava/<slug>/` and `/video/<id>/`. Existing Vue hash links are upgraded in the browser. Shared metadata lives in `src/lib/seo.tsx`. Search uses `/search.json` generated at build time. Canonical URLs assume the custom domain at the site root.
+
+GitHub Actions checks pull requests and publishes successful builds from `master` to the existing `gh-pages` branch. The workflow preserves the custom domain and requests a Pages rebuild. It does not update the catalog.

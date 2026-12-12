@@ -1,0 +1,182 @@
+{
+  "albanija": {
+    "name": "Adventure Albania",
+    "url": "https://unsplash.com/photos/people-walk-in-a-city-square-with-a-statue-h8T7LOBJn94"
+  },
+  "anglija": {
+    "name": "Marcin Nowak",
+    "url": "https://unsplash.com/photos/big-ben-london-iXqTqC-f6jI"
+  },
+  "balearski-otoki": {
+    "name": "Alexis Presa",
+    "url": "https://unsplash.com/photos/coastal-town-with-buildings-on-a-hill-overlooking-beach-OCvXQfLHHx0"
+  },
+  "bolgarija": {
+    "name": "Ivan Nedelchev",
+    "url": "https://unsplash.com/photos/green-and-blue-dome-building-under-blue-sky-during-daytime-OENyTAi9dg0"
+  },
+  "bosna-in-hercegovina": {
+    "name": "Yu Siang Teo",
+    "url": "https://unsplash.com/photos/brown-arch-bridge-near-concrete-buildings-and-green-leafed-trees-during-daytime-GZjH4cVGgCs"
+  },
+  "ceska": {
+    "name": "Jan Antonin Kolar",
+    "url": "https://unsplash.com/photos/city-during-day-Ce3OW_So0SM"
+  },
+  "ciper": {
+    "name": "Anastasius",
+    "url": "https://unsplash.com/photos/rocky-coastline-with-turquoise-waves-crashing-ashore-gA1PGItMFDs"
+  },
+  "crna-gora": {
+    "name": "Faruk Kaymak",
+    "url": "https://unsplash.com/photos/houses-near-body-of-water-during-daytime-b_e5K7B3MzQ"
+  },
+  "danska": {
+    "name": "Nick Karvounis",
+    "url": "https://unsplash.com/photos/boats-at-canal-in-nyhavn-copenhagen-3_ZGrsirryY"
+  },
+  "egipt": {
+    "name": "Moxin Wang",
+    "url": "https://unsplash.com/photos/a-group-of-people-riding-camels-in-front-of-three-pyramids-LqKS08FCehc"
+  },
+  "estonija": {
+    "name": "Hongbin",
+    "url": "https://unsplash.com/photos/a-view-of-a-city-from-a-hill-G58T5XKHO14"
+  },
+  "finska": {
+    "name": "Tapio Haaja",
+    "url": "https://unsplash.com/photos/helsinki-cathedral-above-waterfront-in-helsinki-bpDJvls-h-0"
+  },
+  "francija": {
+    "name": "Tom Podmore",
+    "url": "https://unsplash.com/photos/medieval-castle-at-sunset-surrounded-by-green-foliage-EEut1BwBks0"
+  },
+  "gibraltar": {
+    "name": "Michaela Böhm (Římáková)",
+    "url": "https://unsplash.com/photos/gibraltar-peninsula-with-the-rock-and-lighthouse-at-sunset-56x7f4QDzg8"
+  },
+  "grcija": {
+    "name": "Apostolos Zafeiriou",
+    "url": "https://unsplash.com/photos/the-sun-shines-on-a-small-village-perched-on-top-of-a-mountain-cbtE_j0uciU"
+  },
+  "hrvaska": {
+    "name": "Spencer Davis",
+    "url": "https://unsplash.com/photos/aerial-view-of-buildings-near-ocean-fWtJvFqyUQQ"
+  },
+  "italija": {
+    "name": "Henrique Ferreira",
+    "url": "https://unsplash.com/photos/venice-italy-during-daytime-RKsLQoSnuTc"
+  },
+  "kanarski-otoki": {
+    "name": "Hendrik Cornelissen",
+    "url": "https://unsplash.com/photos/a-scenic-view-of-the-mountains-and-ocean-kWwtIQi6JgA"
+  },
+  "korzika": {
+    "name": "Hendrik Cornelissen",
+    "url": "https://unsplash.com/photos/houses-on-top-of-mountain-SYBLkjltGRo"
+  },
+  "kosovo": {
+    "name": "Mrika Selimi",
+    "url": "https://unsplash.com/photos/white-and-brown-concrete-building-under-blue-sky-during-daytime-bwSYcD0okkM"
+  },
+  "latvija": {
+    "name": "Martti Salmi",
+    "url": "https://unsplash.com/photos/an-aerial-view-of-a-city-with-a-river-in-the-background-F68ny2ZSgEs"
+  },
+  "lihtenstajn": {
+    "name": "Henrique Ferreira",
+    "url": "https://unsplash.com/photos/castle-on-mountain-surrounded-by-trees-4CKnbVZ4Tew"
+  },
+  "litva": {
+    "name": "Sweder Breet",
+    "url": "https://unsplash.com/photos/wide-plaza-with-historic-buildings-and-a-clock-tower-dbkEd5qvq5s"
+  },
+  "madeira": {
+    "name": "Mick Waanders",
+    "url": "https://unsplash.com/photos/coastal-cliffs-with-a-waterfall-cascading-into-the-ocean-Ael_O98yBwI"
+  },
+  "madzarska": {
+    "name": "Umair Ali Asad",
+    "url": "https://unsplash.com/photos/parliament-building-on-the-danube-river-at-sunset-Er6ddU67S5Y"
+  },
+  "malta": {
+    "name": "CALIN STAN",
+    "url": "https://unsplash.com/photos/blue-and-yellow-boat-on-water-near-brown-concrete-building-during-daytime-3F904UCiZGw"
+  },
+  "maroko": {
+    "name": "Paul Macallan",
+    "url": "https://unsplash.com/photos/koutoubia-mosque-minaret-in-marrakesh-CFKksjYRSQ8"
+  },
+  "monaco": {
+    "name": "Rishi Jhajharia",
+    "url": "https://unsplash.com/photos/yachts-and-cruise-ship-in-monaco-1CkSNmbT7J0"
+  },
+  "nemcija": {
+    "name": "Georgi Kalaydzhiev",
+    "url": "https://unsplash.com/photos/train-crossing-a-bridge-with-cathedral-in-background-at-sunset-WaxPv3S-EXM"
+  },
+  "nizozemska": {
+    "name": "Daniel Agudelo",
+    "url": "https://unsplash.com/photos/white-ship-near-bridge-jVpvSDAjvOA"
+  },
+  "norveska": {
+    "name": "Benoît Deschasaux",
+    "url": "https://unsplash.com/photos/a-group-of-houses-by-a-body-of-water-with-mountains-in-the-background-with-lofoten-in-the-background-ut7XZMquCoU"
+  },
+  "poljska": {
+    "name": "Kevin Perez Camacho",
+    "url": "https://unsplash.com/photos/a-large-city-with-a-clock-tower-t-SSPRyqo7c"
+  },
+  "portugalska": {
+    "name": "Nick Karvounis",
+    "url": "https://unsplash.com/photos/boats-on-douro-river-in-porto-Prb-sjOUBFs"
+  },
+  "romunija": {
+    "name": "Maria Teneva",
+    "url": "https://unsplash.com/photos/white-and-brown-building-across-green-mountain-xnnc3Zka94k"
+  },
+  "rusija": {
+    "name": "Artem Beliaikin",
+    "url": "https://unsplash.com/photos/saint-basils-cathedral-in-moscow-1K8pWXiRyIA"
+  },
+  "sardinija": {
+    "name": "Alexandra Cozmei",
+    "url": "https://unsplash.com/photos/a-group-of-people-on-a-beach-next-to-a-body-of-water-XSdSkTnEZ_o"
+  },
+  "severna-makedonija": {
+    "name": "Adventure Albania",
+    "url": "https://unsplash.com/photos/a-church-on-a-hill-overlooking-a-body-of-water-WUYC7hbia6Y"
+  },
+  "sicilija": {
+    "name": "Sam Ferrara",
+    "url": "https://unsplash.com/photos/photo-of-house-near-cliff-and-body-of-water-uNvgvo2cs7k"
+  },
+  "slovaska": {
+    "name": "Martin Katler",
+    "url": "https://unsplash.com/photos/aerial-view-of-city-during-daytime-8rtZkhmqsN4"
+  },
+  "slovenija": {
+    "name": "Johnny Africa",
+    "url": "https://unsplash.com/photos/brown-and-white-concrete-building-near-lake-and-mountain-under-white-clouds-during-daytime-O6oV0dCO67Y"
+  },
+  "spanija": {
+    "name": "Henrique Ferreira",
+    "url": "https://unsplash.com/photos/seville-cathedral-and-giralda-in-seville-62QRdDoe44M"
+  },
+  "srbija": {
+    "name": "Maria Ivanova",
+    "url": "https://unsplash.com/photos/a-harbor-with-boats-and-a-city-in-the-background-TbhkJftacjc"
+  },
+  "svica": {
+    "name": "Andri S",
+    "url": "https://unsplash.com/photos/red-and-white-train-near-green-field-viewing-mountain-and-green-trees-WFw303fx_dY"
+  },
+  "turcija": {
+    "name": "Anna Berdnik",
+    "url": "https://unsplash.com/photos/galata-tower-cityscape-in-istanbul-0n0AHB1fgTQ"
+  },
+  "zdruzene-drzave-amerike": {
+    "name": "Michael Discenza",
+    "url": "https://unsplash.com/photos/landscape-photo-of-new-york-empire-state-building-5omwAMDxmkU"
+  }
+}
