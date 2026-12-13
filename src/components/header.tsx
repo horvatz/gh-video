@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowUpRight, Menu, Search, X } from 'lucide-react'
 import { normalize, slugify } from '@/lib/text'
+import { Signature } from '@/components/signature'
 
 const links = [
   ['/', 'Popotniški filmi'],
@@ -71,9 +72,7 @@ export function Header({ channel }: { channel: string }) {
       }}
     >
       <div className="wrap bar">
-        <Link href="/" className="signature" onClick={close}>
-          Geza Horvat
-        </Link>
+        <Signature onClick={close} />
         <nav id="nav" className={menu ? 'open' : ''} aria-label="Glavni meni">
           {links.map(([href, label]) => (
             <Link

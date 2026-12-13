@@ -1,5 +1,5 @@
 'use client'
-import { useRef, useState } from 'react'
+import { useRef, useState, useLayoutEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import {
@@ -17,7 +17,8 @@ import {
   X,
 } from 'lucide-react'
 import type { highlights, Place } from '@/lib/catalog'
-import { normalize, countLabel, duration, embed } from '@/lib/text'
+import { useConsent, Withdraw, YouTubeFrame } from './consent'
+import { normalize, countLabel, duration } from '@/lib/text'
 
 export function Hero({
   slides,
@@ -29,9 +30,16 @@ export function Hero({
   count: number
 }) {
   const [index, setIndex] = useState(0)
-  const [playing, setPlaying] = useState(false)
+  const { playing, request, stop } = useConsent()
   const dialog = useRef<HTMLDialogElement>(null)
   const current = slides[index]
+  const active = playing === current.id
+  useLayoutEffect(() => {
+    if (!active) return
+    const cinema = dialog.current!
+    cinema.showModal()
+    return () => cinema.close()
+  }, [active])
   const change = (delta: number) => setIndex((index + slides.length + delta) % slides.length)
   return (
     <section className="hero" aria-label="Izbrani filmi">
@@ -65,8 +73,11 @@ export function Hero({
               title="Predvajaj na YouTubu"
               aria-haspopup="dialog"
               onClick={() => {
-                dialog.current?.showModal()
-                setPlaying(true)
+                request({
+                  id: current.id,
+                  title: current.location + ', ' + current.country,
+                  photo: '/places/' + current.slug + '.webp',
+                })
               }}
             >
               <Play size={17} fill="currentColor" /> Predvajaj film
@@ -100,28 +111,22 @@ export function Hero({
         ref={dialog}
         className="cinema"
         aria-label={current.location}
-        onClose={() => setPlaying(false)}
+        onCancel={stop}
         onClick={(e) => {
-          if (e.target === dialog.current) dialog.current.close()
+          if (e.target === dialog.current) stop()
         }}
       >
         <div>
           <strong>
             {current.location}, {current.country} · {duration(current.duration)}
           </strong>
-          <button className="icon" aria-label="Zapri film" onClick={() => dialog.current?.close()}>
+          <button className="icon" aria-label="Zapri film" onClick={stop}>
             <X />
           </button>
         </div>
-        {playing && (
-          <iframe
-            title={current.location}
-            src={embed(current.id) + '?autoplay=1'}
-            allow="autoplay; encrypted-media; picture-in-picture"
-            allowFullScreen
-          />
-        )}
-        <div>
+        {active && <YouTubeFrame id={current.id} title={current.location} />}
+        <div className="movie-links">
+          <Withdraw />
           <Link href={'/video/' + current.id + '/'}>
             O filmu <ArrowUpRight size={15} />
           </Link>

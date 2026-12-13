@@ -18,6 +18,19 @@ assert.deepEqual(new Set(urls), new Set(paths.map((p) => base + p)))
 assert(read('robots.txt').includes('Sitemap: ' + base + '/sitemap.xml'))
 assert(read('404.html').includes('noindex'))
 assert(existsSync('out/.nojekyll'))
+function verifyConsent(html, path) {
+  assert.match(html, /<footer>.*class="consent-settings"/s, path)
+  assert(!html.includes('<iframe'), path)
+  for (const [tag] of html.matchAll(/<(?:link|script|img|source|video|audio)\b[^>]*>/gi)) {
+    if (/^<link rel="(?:author|canonical)"/.test(tag)) continue
+    assert.doesNotMatch(
+      tag,
+      /\s(?:href|src|srcset|imagesrcset|poster)="[^"]*(?:https?:)?\/\//i,
+      path + ' loads an external resource',
+    )
+  }
+}
+verifyConsent(read('404.html'), '/404.html')
 const titles = new Set()
 for (const path of paths) {
   const html = read(path.slice(1) + 'index.html')
@@ -29,7 +42,7 @@ for (const path of paths) {
   assert(html.includes('<link rel="canonical" href="' + base + path + '"'), path)
   assert(html.includes('<meta property="og:url" content="' + base + path + '"'), path)
   assert.match(html, /<meta name="description" content="[^"]+"/)
-  assert(!html.includes('<iframe'), path)
+  verifyConsent(html, path)
   assert(!html.includes('AIza'), path)
   if (path.startsWith('/video/')) {
     const data = Array.from(

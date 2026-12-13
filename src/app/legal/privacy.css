@@ -1,0 +1,144 @@
+.privacy {
+  max-width: 880px;
+  padding-block: 74px 96px;
+}
+.privacy h1 {
+  font-size: clamp(44px, 6vw, 82px);
+  margin-block: 18px 22px;
+}
+.privacy-lead {
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.55;
+  max-width: 740px;
+  color: #425150;
+}
+.preferences {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-block: 36px 56px;
+  padding: 26px 30px;
+  background: #eeebe2;
+  border-radius: 18px;
+}
+.shield {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  border-radius: 50%;
+}
+.preferences h2 {
+  font-size: 29px;
+  font-weight: 490;
+}
+.preferences .consent-status {
+  margin: 6px 0 0;
+}
+.preferences .consent-settings {
+  background: var(--ink);
+  color: var(--paper);
+  margin-left: auto;
+  border-radius: 32px;
+  min-height: 48px;
+  padding: 0 20px;
+  font-weight: 600;
+  justify-content: center;
+}
+.preferences .consent-settings:hover {
+  background: #365150;
+}
+.privacy-topics h2 {
+  font-size: clamp(31px, 3vw, 42px);
+  margin-bottom: 26px;
+}
+.privacy-topics {
+  border-bottom: 1px solid var(--line);
+}
+.privacy details {
+  border-top: 1px solid var(--line);
+}
+.privacy summary {
+  list-style: none;
+  padding-block: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 18px;
+  font-weight: 560;
+  gap: 12px;
+  cursor: pointer;
+}
+.privacy summary::-webkit-details-marker {
+  display: none;
+}
+.privacy summary:hover,
+.privacy a:hover {
+  color: #925811;
+}
+.privacy details[open] svg {
+  transform: rotate(180deg);
+}
+.privacy details div {
+  max-width: 760px;
+  padding-bottom: 24px;
+  line-height: 1.7;
+  color: #364745;
+  overflow-wrap: anywhere;
+}
+.privacy details p + p,
+.privacy details dt {
+  margin-top: 14px;
+}
+.privacy details dt,
+.privacy code {
+  font: 500 14px/1.6 monospace;
+  color: #172424;
+}
+.privacy dd {
+  margin: 0;
+}
+.privacy li + li {
+  margin-top: 8px;
+}
+.privacy ul {
+  padding-left: 22px;
+}
+.privacy a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #c8964c;
+}
+.privacy-date {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 28px;
+}
+@media (max-width: 680px) {
+  .privacy {
+    padding-block: 42px 60px;
+  }
+  .preferences {
+    padding: 21px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    margin-block: 28px 40px;
+  }
+  .shield {
+    width: 44px;
+    height: 44px;
+  }
+  .preferences .consent-settings {
+    grid-column: 1/-1;
+    width: 100%;
+  }
+  .privacy summary {
+    font-size: 16px;
+    padding-block: 18px;
+  }
+  .privacy-topics h2 {
+    margin-bottom: 20px;
+  }
+}

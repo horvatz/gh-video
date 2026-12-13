@@ -1,8 +1,7 @@
 'use client'
 import Image from 'next/image'
 import { Play } from 'lucide-react'
-import { useState } from 'react'
-import { embed } from '@/lib/text'
+import { useConsent, Withdraw, YouTubeFrame } from './consent'
 export function Player({
   id,
   title,
@@ -12,16 +11,13 @@ export function Player({
   title: string
   embeddable: boolean
 }) {
-  const [active, setActive] = useState(false)
-  if (active)
+  const { playing, request, preference } = useConsent()
+  if (playing === id)
     return (
-      <iframe
-        className="player"
-        src={embed(id) + '?autoplay=1'}
-        title={title}
-        allow="autoplay; encrypted-media; picture-in-picture"
-        allowFullScreen
-      />
+      <>
+        <YouTubeFrame id={id} title={title} className="player" />
+        <Withdraw />
+      </>
     )
   const preview = (
     <>
@@ -41,7 +37,8 @@ export function Player({
   return embeddable ? (
     <button
       className="player"
-      onClick={() => setActive(true)}
+      onClick={() => request({ id, title, photo: '/posters/' + id + '.webp' })}
+      aria-haspopup={preference?.youtube === 'allow' ? undefined : 'dialog'}
       aria-label="Predvajaj film na YouTubu"
     >
       {preview}

@@ -26,9 +26,17 @@ python3 -m http.server 3001 --bind 127.0.0.1 --directory out
 
 Open [localhost:3001](http://localhost:3001/). The export in `out/` includes directory indexes, `404.html`, `CNAME`, and `.nojekyll`. The verification script checks the exported routes, metadata, structured video data, sitemap, local links and images. Test interactive changes at phone and desktop widths. Search for `crna gora`, open a film, navigate to the gallery, and try the arrow and Escape keys.
 
+## YouTube consent
+
+The archive serves its own posters, fonts and images. Both video entry points use the same consent dialog and `YouTubeFrame` in `src/components/consent.tsx`. Only a requested film with permission can load the privacy-enhanced embed. Direct external links take visitors to YouTube independently.
+
+Allow and decline decisions are stored for 180 days in `ghv.youtube` on this origin. One-time access is held in memory for the active player. The site has no central consent database. When providers, purposes or scope change, update the Slovenian notice and `/legal/`, then increment `policyVersion` in `src/lib/consent.ts` to invalidate previous choices. Audit the player’s storage and the host’s privacy terms periodically. Keep unrelated optional services behind separate permission checks.
+
+Before release, check the exported site in a fresh browser profile with the network panel open. Opening the dialog, dismissing it and declining must make no third-party requests. Try one-time playback on the home page and on a film page. Close or leave the player and confirm permission is requested again. Allow playback, reload, and confirm the player still waits for Play. Withdraw through the player or footer and verify the frame disappears, including in another open tab.
+
 ## Content
 
-- `src/data/catalog.json` holds the public YouTube playlist snapshot. Each playlist becomes a destination. Each public film has a page keyed by its YouTube ID. The site contacts YouTube for the player only after a visitor chooses to play a film.
+- `src/data/catalog.json` holds the public YouTube playlist snapshot. Each playlist becomes a destination. Each public film has a page keyed by its YouTube ID. The site contacts YouTube for the player only after a visitor requests a film and grants permission.
 - `src/data/titles.json` stores optional editorial display titles by video ID. Search also matches original titles. The featured films and destination order live in `src/lib/catalog.ts`.
 - `public/places/` contains a card photo and a larger banner per slug. The About page lists photographers and original [Unsplash](https://unsplash.com/) links from `src/data/credits.json`.
 - `src/data/paintings.ts` maps the original numbered JPEGs under `src/assets/umetniske/` to subjects and alt text. The gallery preserves the previous site's selection of images 1 through 69. The descriptions identify visible subjects. They are not artist-supplied titles.

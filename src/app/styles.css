@@ -136,14 +136,22 @@ footer .wrap {
   justify-content: space-between;
 }
 .signature {
-  font:
-    400 49px/0.95 Allison,
-    cursive;
-  display: inline-block;
-  transform: rotate(-5deg);
-  white-space: nowrap;
-  letter-spacing: -0.02em;
-  padding-bottom: 7px;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  width: 152px;
+  min-height: 44px;
+}
+.signature img {
+  width: 100%;
+  height: auto;
+}
+.overlay .signature img,
+footer .signature img {
+  filter: brightness(0) invert(1);
+}
+.signature:hover {
+  opacity: 0.85;
 }
 nav {
   gap: 38px;
@@ -1016,19 +1024,16 @@ aside .inline {
   height: auto;
   border-radius: 14px;
 }
-.about h1,
-.article h1 {
+.about h1 {
   margin-block: 20px 34px;
 }
-.about p:not(.tag),
-.article p:not(.tag) {
+.about p:not(.tag) {
   font-size: clamp(17px, 1.4vw, 20px);
   line-height: 1.75;
   color: #354342;
   margin-top: 18px;
 }
 .about p a,
-.article a,
 .credits a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -1062,17 +1067,6 @@ aside .inline {
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 15px;
   font-size: 14px;
-}
-.article {
-  max-width: 840px;
-  padding-block: 80px 110px;
-}
-.article h1 {
-  font-size: clamp(46px, 6vw, 78px);
-}
-.article h2 {
-  font-size: 34px;
-  margin-top: 45px;
 }
 .missing {
   padding-block: 15vh;
@@ -1160,7 +1154,7 @@ aside .inline {
     gap: 18px;
   }
   footer .signature {
-    font-size: 37px;
+    width: 120px;
   }
   .about .actions {
     gap: 20px;
@@ -1172,7 +1166,7 @@ aside .inline {
     height: 74px;
   }
   .signature {
-    font-size: 40px;
+    width: 128px;
   }
   .menu,
   .mobile-channel {
@@ -1392,19 +1386,8 @@ aside .inline {
     max-height: 430px;
     object-fit: contain;
   }
-  .about h1,
-  .article h1 {
+  .about h1 {
     margin-block: 16px 22px;
-  }
-  .article {
-    padding-block: 48px 80px;
-  }
-  .article h2 {
-    font-size: 28px;
-    margin-top: 35px;
-  }
-  .article p:not(.tag) {
-    margin-top: 13px;
   }
 }
 @media (max-width: 540px) {
