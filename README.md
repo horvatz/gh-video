@@ -43,12 +43,24 @@ Before release, check the exported site in a fresh browser profile with the netw
 
 ### Refresh the YouTube archive
 
-Set `YOUTUBE_API_KEY` in the shell using a private YouTube Data API v3 key and run `npm run sync`. The script reads all pages of channel playlists and videos, skips non-public videos, writes the catalog, then downloads missing posters. Keep the key out of Git and browser code. To regenerate a specific poster, move its old WebP out of `public/posters/` and run `node scripts/posters.mjs`.
+Run `npm run sync` with `YOUTUBE_API_KEY` set in the shell. Supply a YouTube Data API v3 key privately and keep it out of Git and browser code. All public film metadata and all thumbnails are fetched again, even if the image URLs are unchanged. The script stages the new set before replacing `src/data/catalog.json` and `public/posters/`. A failed download leaves the existing set intact. A successful refresh removes unavailable films, empty playlists and obsolete posters.
 
-Review the changes, especially renamed playlists and films that have been removed or made private. Remove obsolete posters. For a new destination add `public/places/<slug>.webp`, `public/places/<slug>-wide.webp` and the matching credit before building. Run the checks and include the catalog and media updates together. The public site reflects a new snapshot after rebuilding and publishing.
+Existing playlist IDs retain their local destination names and URLs. For a new destination add the credited card, banner and entry in `src/data/credits.json` first. The sync skips uncredited playlists. Run the full checks after syncing.
+
+GitHub Actions uses the repository secret `YOUTUBE_API_KEY` on trusted `master` builds. The [weekly schedule](.github/workflows/gh-pages-deploy.yml) runs on Tuesdays at 04:17 UTC after this workflow reaches the default branch. Scheduled and manual runs on `master` also commit the verified snapshot there for offline builds. Pull requests use the checked-in snapshot without a secret. The public site only contacts YouTube on the visitor's request with permission.
+
+Monitor failed runs in Actions. Rerun **Static site** on `master` promptly if a refresh fails. An unsuccessful refresh does not take down or replace the last published site. Production verification rejects snapshots aged 30 days or more, in line with [YouTube's data refresh policy, section III.E.4](https://developers.google.com/youtube/terms/developer-policies). Git history and older clones are not purged by a refresh.
+
+### Reimport the same destination photos
+
+The original destination WebPs came from scripted downloads. A photographer credit links to the source, but does not document a new download. Respect the [Unsplash terms, section 8](https://unsplash.com/terms) and [photo license](https://unsplash.com/license). Use a browser to obtain the original JPEGs individually. The following tooling only reads local files.
+
+1. Run `npm run photos -- list` and open the printed HTML file in a browser. Click **Prenesi** for each missing original, or follow the photographer link to **Download free**. Keep the Unsplash ID in each filename.
+2. Run `npm run photos -- import` for the Downloads folder, or append the path to another local folder. Each matching JPEG is checked against the current photo before regenerating its two WebPs with the existing framing. The script records the source URL, import time and SHA-256 hashes in `src/data/photo-imports.json`. It never adds the originals to Git.
+3. Run `npm run photos -- check` to see whether any imports are outstanding. Run `npm test` to check the recorded hashes. Review the photos, then commit the WebPs and import records together. The records document local processing. They cannot establish how the original was acquired or retroactively change earlier access.
 
 ## Routing and deployment
 
 The home page, `/gallery/`, `/about/` and `/legal/` accompany `/drzava/<slug>/` and `/video/<id>/`. Existing Vue hash links are upgraded in the browser. Shared metadata lives in `src/lib/seo.tsx`. Search uses `/search.json` generated at build time. Canonical URLs assume the custom domain at the site root.
 
-GitHub Actions checks pull requests and publishes successful builds from `master` to the existing `gh-pages` branch. The workflow preserves the custom domain and requests a Pages rebuild. It does not update the catalog.
+GitHub Actions checks pull requests and publishes successful builds from `master` to the existing `gh-pages` branch. The workflow preserves the custom domain and requests a Pages rebuild.

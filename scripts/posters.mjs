@@ -1,37 +1,49 @@
+import { writeFile } from 'node:fs/promises'
 import sharp from 'sharp'
-import { mkdir, access } from 'node:fs/promises'
-import catalog from '../src/data/catalog.json' with { type: 'json' }
+import { join } from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
 
-const folder = 'public/posters'
-await mkdir(folder, { recursive: true })
-const queue = Object.entries(catalog.films)
-async function download() {
-  while (queue.length) {
-    const [id, film] = queue.pop()
-    const file = folder + '/' + id + '.webp'
-    if (
-      await access(file).then(
-        () => true,
-        () => false,
-      )
-    )
-      continue
-    for (let attempt = 0; ; attempt++) {
-      try {
-        const response = await fetch(film.thumbnail, { signal: AbortSignal.timeout(20000) })
-        if (!response.ok) throw Error(id + ' ' + response.status)
-        const picture = sharp(await response.arrayBuffer())
-        const { width } = await picture.metadata()
-        const size = Math.min(width, 1120)
-        await picture
-          .resize(size, Math.round((size * 9) / 16))
-          .webp({ quality: 82 })
-          .toFile(file)
-        break
-      } catch (error) {
-        if (attempt === 3) throw error
-      }
+export async function retry(task) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await task()
+    } catch (error) {
+      if (attempt === 3) throw error
+      await delay(500 * 2 ** attempt)
     }
   }
 }
-await Promise.all(Array.from({ length: 6 }, download))
+
+export async function loadPoster(id, url) {
+  const source = new URL(url)
+  if (source.origin !== 'https://i.ytimg.com' || !source.pathname.startsWith('/vi/' + id + '/'))
+    throw Error('Unexpected YouTube thumbnail URL for ' + id)
+
+  return retry(async () => {
+    const response = await fetch(source, { signal: AbortSignal.timeout(20000), redirect: 'error' })
+    if (!response.ok) throw Error(id + ' thumbnail HTTP ' + response.status)
+    const picture = sharp(await response.arrayBuffer())
+    const { width } = await picture.metadata()
+    const size = Math.min(width, 1120)
+    return picture
+      .resize(size, Math.round((size * 9) / 16))
+      .webp({ quality: 82 })
+      .toBuffer()
+  })
+}
+
+export async function downloadPosters(films, folder, load) {
+  const queue = Object.entries(films)
+  async function worker() {
+    while (queue.length) {
+      const [id, film] = queue.pop()
+      if (!/^[\w-]{11}$/.test(id)) throw Error('Invalid video ID')
+      const poster = await load(id, film.thumbnail)
+      await writeFile(join(folder, id + '.webp'), poster)
+    }
+  }
+  // Wait for in-flight writes before the staging directory can be removed.
+  const results = await Promise.allSettled(Array.from({ length: 6 }, worker))
+  const failure = results.find((result) => result.status === 'rejected')
+  if (failure) throw failure.reason
+}

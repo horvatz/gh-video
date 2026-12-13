@@ -10,12 +10,13 @@
     "build": "next build",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
-    "sync": "node scripts/sync.mjs && node scripts/posters.mjs",
+    "sync": "node scripts/sync.mjs",
     "test": "node --test tests/*.test.mjs",
     "art": "node scripts/art.mjs",
     "prebuild": "npm run art",
     "predev": "npm run art",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "photos": "node scripts/photos.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",

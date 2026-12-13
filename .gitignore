@@ -26,3 +26,6 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 /public/art/
+
+# Temporary media staging directories
+/.youtube-*/

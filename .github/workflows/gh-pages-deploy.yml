@@ -4,6 +4,8 @@ on:
     branches: [master]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * 2'
 
 permissions:
   contents: read
@@ -11,47 +13,85 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Refresh the catalog and every YouTube thumbnail
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: npm run sync
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      - name: Report outstanding destination photo imports
+        run: |
+          if ! npm run photos -- check; then
+            echo "::warning::Destination photo imports are incomplete. See the README for the original download checklist."
+          fi
       - run: npm run build
       - run: npm run verify
+        env:
+          REQUIRE_FRESH_YOUTUBE: ${{ github.ref == 'refs/heads/master' }}
       - uses: actions/upload-artifact@v4
         if: github.ref == 'refs/heads/master'
         with:
           name: site
-          path: out/
+          path: |
+            out/
+            src/data/catalog.json
+          if-no-files-found: error
           include-hidden-files: true
           retention-days: 1
 
   publish:
     needs: build
-    if: github.ref == 'refs/heads/master'
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: write
       pages: write
     concurrency: github-pages
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: gh-pages
       - uses: actions/download-artifact@v4
         with:
           name: site
           path: ${{ runner.temp }}/site
+      - uses: actions/checkout@v4
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        with:
+          path: source
+          ref: ${{ github.sha }}
+      - name: Keep the offline snapshot current after a verified refresh
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        working-directory: source
+        run: |
+          cp "$RUNNER_TEMP/site/src/data/catalog.json" src/data/catalog.json
+          rsync -a --delete "$RUNNER_TEMP/site/out/posters/" public/posters/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- src/data/catalog.json public/posters
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh YouTube catalog and posters"
+            git push origin HEAD:master
+          fi
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: published
       - name: Publish static files to the existing Pages branch
+        working-directory: published
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          rsync -a --delete --exclude=.git "$RUNNER_TEMP/site/" ./
+          rsync -a --delete --exclude=.git "$RUNNER_TEMP/site/out/" ./
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A

@@ -1,9 +1,25 @@
-import { readFileSync, existsSync } from 'node:fs'
+import { readFileSync, existsSync, readdirSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import catalog from '../src/data/catalog.json' with { type: 'json' }
 import { slugify } from '../src/lib/text.ts'
 
 const read = (path) => readFileSync('out/' + path, 'utf8')
+const age = Date.now() - Date.parse(catalog.refreshedAt)
+if (!Number.isFinite(age) || age < 0 || age >= 30 * 86400000) {
+  const message = 'YouTube snapshot missing, expired or invalid. Run npm run sync and rebuild.'
+  if (process.env.REQUIRE_FRESH_YOUTUBE === 'true') throw Error(message)
+  console.warn(message)
+}
+const posters = Object.keys(catalog.films)
+  .map((id) => id + '.webp')
+  .sort()
+assert.deepEqual(readdirSync('out/posters').sort(), posters, 'Check for stale or missing posters')
+for (const poster of posters) {
+  assert(
+    readFileSync('out/posters/' + poster).equals(readFileSync('public/posters/' + poster)),
+    poster,
+  )
+}
 const base = 'https://' + read('CNAME').trim()
 const paths = [
   '/',
